@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ارسم وتحدّى – عيد سعيد</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#f9c0d3;--pd:#e8739c;--bg:#fff2f6;--bl:#cfe3ff;--cr:#fff3e6;--tx:#8a3b5c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Amiri','Times New Roman',serif;font-size:19px;color:var(--tx);
+ background:var(--bg) radial-gradient(circle,#ffd5e3 2px,transparent 2.5px) 0 0/28px 28px;padding-bottom:90px}
+.curtain{height:64px;background:linear-gradient(#c78ea6,#eab0c6);border-radius:0 0 60% 60%/0 0 26px 26px;position:relative;box-shadow:0 4px 0 #f27aac}
+.curtain:after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:12px;background:repeating-linear-gradient(90deg,#f27aac 0 5px,transparent 5px 9px)}
+.chan{display:block;width:80px;margin:14px auto -8px}
+.floor{position:fixed;bottom:0;left:0;right:0;height:56px;z-index:-1;border-top:4px solid #fff;
+ background:conic-gradient(#f9c0d3 25%,#fff 0 50%,#f9c0d3 0 75%,#fff 0) 0 0/56px 56px}
+h1{font-family:'Aref Ruqaa',serif;font-size:48px;margin:0;color:var(--pd);text-align:center;line-height:1.3}
+.sub{text-align:center;font-size:21px;margin:0 0 6px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 12px}
+.card{position:relative;background:var(--cr);border:7px solid var(--bl);border-radius:32px;padding:34px 14px 16px;margin:40px 0 12px;box-shadow:0 0 0 7px var(--p)}
+.bow{position:absolute;top:-34px;left:50%;width:92px;height:54px;transform:translateX(-50%)}
+.s{display:none}.s.on{display:block}
+button,input{font-family:'Reem Kufi',sans-serif;font-size:19px}
+button{background:var(--pd);color:#fff;border:0;border-radius:999px;padding:10px 22px;margin:4px;cursor:pointer;box-shadow:0 3px 0 #c4507c}
+button:active{transform:translateY(2px);box-shadow:none}
+button:disabled{opacity:.45}
+button.alt{background:#fff;color:var(--pd);border:2px solid var(--pd);box-shadow:none}
+button.sel{background:var(--bl);color:var(--tx);box-shadow:0 0 0 3px var(--pd)}
+button.x{padding:3px 12px;font-size:15px;background:#b86a88;box-shadow:none}
+input{width:100%;max-width:340px;padding:12px 16px;border:3px solid var(--bl);border-radius:999px;text-align:center;color:var(--tx);background:#fff}
+.c{text-align:center}
+.pl{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:2px solid var(--p);border-radius:16px;padding:6px 14px;margin:6px auto;max-width:420px}
+#word{font-family:'Aref Ruqaa',serif;font-size:46px;color:var(--pd);text-align:center;line-height:1.3}
+#timer{font-family:'Reem Kufi',sans-serif;font-size:28px;text-align:center;min-height:36px}
+#st{text-align:center;font-size:22px;min-height:30px}
+.boards{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.board{flex:1 1 300px;max-width:480px;text-align:center}
+canvas{width:100%;aspect-ratio:1;background:#fff;border:5px solid var(--bl);border-radius:20px;touch-action:none;display:block}
+.nm{font-family:'Aref Ruqaa',serif;font-size:26px}
+#tools{display:none;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:10px 0}
+.dot{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--p);padding:0;margin:2px}
+.dot.sel{box-shadow:0 0 0 4px var(--tx)}
+h2{font-family:'Aref Ruqaa',serif;font-size:30px;margin:14px 0 4px;text-align:center}
+#msg{color:#c0306a;min-height:26px}
+.role{min-width:130px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="bow" viewBox="0 0 120 70">
+  <path d="M60 35C42 4 8 2 6 24c-2 20 30 28 54 11z" fill="#ffa9c4" stroke="#ff7fab" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 35C78 4 112 2 114 24c2 20-30 28-54 11z" fill="#ffa9c4" stroke="#ff7fab" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M56 40C48 52 42 62 36 68M64 40c8 12 14 22 20 28" fill="none" stroke="#ff7fab" stroke-width="4" stroke-linecap="round"/>
+  <rect x="49" y="25" width="22" height="20" rx="9" fill="#ff8fb4" stroke="#ff7fab" stroke-width="3"/>
+ </symbol>
+ <symbol id="chan" viewBox="0 0 120 90">
+  <g stroke="#b98aa0" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M60 0v26M60 26v30M18 38q2 24 42 24t42-24M32 40q28 26 56 0"/></g>
+  <g fill="#fff" stroke="#b98aa0" stroke-width="1.5"><rect x="15" y="22" width="6" height="16"/><rect x="57" y="12" width="6" height="16"/><rect x="99" y="22" width="6" height="16"/><rect x="36" y="26" width="6" height="14"/><rect x="78" y="26" width="6" height="14"/></g>
+  <g fill="#ffd36e"><ellipse cx="18" cy="18" rx="2.5" ry="4"/><ellipse cx="60" cy="8" rx="2.5" ry="4"/><ellipse cx="102" cy="18" rx="2.5" ry="4"/><ellipse cx="39" cy="22" rx="2.5" ry="4"/><ellipse cx="81" cy="22" rx="2.5" ry="4"/></g>
+  <g fill="#ff9fc0"><circle cx="40" cy="68" r="4"/><circle cx="60" cy="74" r="5"/><circle cx="80" cy="68" r="4"/><circle cx="26" cy="58" r="3.5"/><circle cx="94" cy="58" r="3.5"/></g>
+ </symbol>
+</svg>
+<div class="curtain"></div>
+<svg class="chan"><use href="#chan"/></svg>
+<div class="floor"></div>
+
+<div class="wrap">
+ <h1>عيد سعيد</h1>
+ <p class="sub">عيدكم مبارك · كل عام وأنتم بخير</p>
+
+ <!-- الدخول -->
+ <div class="s on card c" id="s-join">
+  <svg class="bow"><use href="#bow"/></svg>
+  <h2>ارسم وتحدّى</h2>
+  <p>اكتب اسمك واختر دورك</p>
+  <input id="name" maxlength="14" placeholder="اسمك" autocomplete="off">
+  <div style="margin:12px 0">
+   <button class="role sel" data-r="player">🎨 لاعب</button>
+   <button class="role alt" data-r="host">📺 منظم</button>
+  </div>
+  <button id="go">ادخل 🎀</button>
+  <div id="msg"></div>
+ </div>
+
+ <!-- الانتظار -->
+ <div class="s card c" id="s-lobby">
+  <svg class="bow"><use href="#bow"/></svg>
+  <h2>قاعة الانتظار</h2>
+  <div id="pl"></div>
+  <div id="hostbtns"></div>
+ </div>
+
+ <!-- اللعب -->
+ <div class="s card" id="s-game">
+  <svg class="bow"><use href="#bow"/></svg>
+  <div id="word"></div>
+  <div id="timer"></div>
+  <div id="st"></div>
+  <div class="boards">
+   <div class="board" id="b0"><div class="nm" id="n0"></div><canvas id="c0"></canvas>
+    <button id="v0" style="display:none" onclick="vote(0)">صوّت لهذي الرسمة 💗</button><div id="t0"></div></div>
+   <div class="board" id="b1"><div class="nm" id="n1"></div><canvas id="c1"></canvas>
+    <button id="v1" style="display:none" onclick="vote(1)">صوّت لهذي الرسمة 💗</button><div id="t1"></div></div>
+  </div>
+  <div id="tools"></div>
+  <div class="c" id="gh"></div>
+  <h2>النقاط</h2>
+  <div id="sb" class="c"></div>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let ws,me={id:0,role:'player'},S=null,lastN=0,endAt=0,myVote=null,role='player',errMsg='';
+let color='#e8739c',size=6,drawing=false,last=null;
+const cv=[$('c0'),$('c1')],cx=cv.map(c=>c.getContext('2d'));
+cv.forEach(c=>{c.width=400;c.height=400});
+const wipe=i=>{cx[i].fillStyle='#fff';cx[i].fillRect(0,0,400,400)};
+wipe(0);wipe(1);
+function seg(i,s){const x=cx[i];x.strokeStyle=s[4];x.lineWidth=s[5];x.lineCap='round';x.beginPath();x.moveTo(s[0]*400,s[1]*400);x.lineTo(s[2]*400,s[3]*400);x.stroke()}
+const send=o=>ws&&ws.readyState==1&&ws.send(JSON.stringify(o));
+const show=id=>document.querySelectorAll('.s').forEach(e=>e.classList.toggle('on',e.id==id));
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* الدخول */
+document.querySelectorAll('.role').forEach(b=>b.onclick=()=>{
+ role=b.dataset.r;
+ document.querySelectorAll('.role').forEach(x=>{x.classList.toggle('sel',x==b);x.classList.toggle('alt',x!=b)});
+});
+$('go').onclick=()=>{
+ const n=$('name').value.trim();
+ if(!n){$('msg').textContent='اكتب اسمك أولاً';return}
+ errMsg='';me.role=role;connect(n,role);
+};
+function connect(name,r){
+ ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://')+location.host);
+ ws.onopen=()=>send({t:'join',name,role:r});
+ ws.onmessage=e=>{
+  const m=JSON.parse(e.data);
+  if(m.t=='state')onState(m);
+  else if(m.t=='stroke'){if(m.s)seg(m.i,m.s);else wipe(m.i)}
+  else if(m.t=='sync')m.strokes.forEach((a,i)=>{wipe(i);a.forEach(s=>seg(i,s))});
+  else if(m.t=='err'){errMsg=m.msg;ws.close()}
+  else if(m.t=='kicked'){errMsg='تم إخراجك من اللعبة'}
+ };
+ ws.onclose=()=>{show('s-join');$('msg').textContent=errMsg||'انقطع الاتصال، ادخل من جديد'};
+}
+
+/* عرض الحالة */
+function plist(){
+ const host=me.role=='host';
+ return S.players.map(p=>`<div class="pl"><span>${esc(p.name)}${p.id==me.id?' (أنت)':''}</span><b>${p.score} ⭐</b>${host?`<button class="x" onclick="send({t:'kick',id:${p.id}})">طرد</button>`:''}</div>`).join('')||'<p>ما في لاعبين بعد… شاركوا الرابط 💌</p>';
+}
+function onState(m){
+ S=m;me.id=m.you;
+ const R=m.round,host=me.role=='host';
+ if(R&&R.n!=lastN){lastN=R.n;wipe(0);wipe(1);myVote=null}
+ if(R)endAt=Date.now()+R.ms;
+ $('pl').innerHTML=$('sb').innerHTML=plist();
+ if(m.phase=='lobby'||!R){
+  show('s-lobby');
+  $('hostbtns').innerHTML=host
+   ?`<button onclick="send({t:'start'})" ${m.players.length<3?'disabled':''}>ابدأ اللعبة 🎀</button><p>تحتاج ٣ لاعبين على الأقل</p>`
+   :'<p>بانتظار المنظم ليبدأ اللعبة…</p>';
+  return;
+ }
+ show('s-game');
+ const dn=i=>{const p=m.players.find(p=>p.id==R.drawers[i]);return p?esc(p.name):'—'};
+ const isDrawer=R.drawers.includes(me.id);
+ $('word').textContent=R.word+' '+R.emoji;
+ for(const i of [0,1]){
+  $('n'+i).textContent=dn(i);
+  $('b'+i).style.order=(m.phase=='draw'&&R.drawers[i]==me.id)?-1:i;
+  const canV=m.phase=='vote'&&me.role=='player'&&!isDrawer&&myVote===null;
+  $('v'+i).style.display=canV?'inline-block':'none';
+  $('t'+i).textContent=R.tally?'🗳️ '+R.tally[i]+' صوت':'';
+ }
+ let st='';
+ if(m.phase=='draw')st=isDrawer?'دورك! ارسم الحين ✏️':'شوفوا التحدي 👀';
+ if(m.phase=='vote')st='وقت التصويت 💗 ('+R.voted+' من '+(m.players.length-2)+')';
+ if(m.phase=='result'){const[a,b]=R.tally;st=a==b?'تعادل! 🎀':'🎉 الفائز: '+(a>b?dn(0):dn(1))}
+ if(m.phase=='vote'&&myVote!==null)st+=' · تم تصويتك ✓';
+ if(m.phase=='vote'&&isDrawer)st+=' · اللاعبون يصوتون لك';
+ $('st').innerHTML=st;
+ $('tools').style.display=(m.phase=='draw'&&isDrawer)?'flex':'none';
+ $('gh').innerHTML=!host?'':m.phase=='draw'
+  ?`<button onclick="send({t:'skip'})">انتهى الوقت ⏭️</button>`
+  :m.phase=='vote'?`<button onclick="send({t:'skip'})">اعرض النتيجة 🎉</button>`
+  :`<button onclick="send({t:'start'})">الجولة التالية 🎀</button><button class="alt" onclick="send({t:'end'})">رجوع للانتظار</button>`;
+}
+function vote(i){myVote=i;send({t:'vote',i});onState(S)}
+setInterval(()=>{$('timer').textContent=(S&&S.phase=='draw')?Math.max(0,Math.ceil((endAt-Date.now())/1000))+' ث':''},250);
+
+/* الرسم */
+const canDraw=i=>S&&S.phase=='draw'&&S.round&&S.round.drawers[i]==me.id;
+const pos=(e,c)=>{const r=c.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*1000)/1000,Math.round((e.clientY-r.top)/r.height*1000)/1000]};
+cv.forEach((c,i)=>{
+ c.addEventListener('pointerdown',e=>{if(!canDraw(i))return;drawing=true;last=pos(e,c);c.setPointerCapture(e.pointerId)});
+ c.addEventListener('pointermove',e=>{
+  if(!drawing||!canDraw(i))return;
+  const p=pos(e,c),s=[last[0],last[1],p[0],p[1],color,size];
+  seg(i,s);send({t:'stroke',i,s});last=p;
+ });
+ ['pointerup','pointercancel'].forEach(ev=>c.addEventListener(ev,()=>drawing=false));
+});
+const colors=['#e8739c','#ff9fc0','#7aa7ff','#6cc59a','#ffb74d','#7b5b6b','#ffffff'];
+$('tools').innerHTML=colors.map(c=>`<button class="dot${c==color?' sel':''}" style="background:${c}" data-c="${c}" title="${c=='#ffffff'?'ممحاة':''}"></button>`).join('')
+ +'<input type="range" id="sz" min="2" max="28" value="6" style="width:120px;padding:0;border:0">'
+ +'<button class="alt" id="clr">مسح 🧽</button>';
+$('tools').onclick=e=>{
+ const d=e.target.closest('.dot');
+ if(d){color=d.dataset.c;document.querySelectorAll('.dot').forEach(x=>x.classList.toggle('sel',x==d))}
+};
+$('sz').oninput=e=>size=+e.target.value;
+$('clr').onclick=()=>{
+ if(!S||!S.round)return;
+ const i=S.round.drawers.indexOf(me.id);
+ if(i<0||S.phase!='draw')return;
+ wipe(i);send({t:'stroke',i,s:null});
+};
+</script>
+</body>
+</html>
